@@ -64,7 +64,7 @@ function PrintJobHistoryImportDialog(){
                         case "running":
                             self.currentLineNumber(importData.currenLineNumber);
                             self.successMessages(importData.successMessages);
-                            self.errorMessages(importData.errorCollection.join(" <br> "));
+                            self.errorMessages(importData.errorCollection.join("\n"));
                             self.importInProgress(true);
                             break;
                         case "finished":
@@ -73,7 +73,7 @@ function PrintJobHistoryImportDialog(){
                             self.backupFilePath(importData.backupFilePath);
                             self.backupSnapshotFilePath(importData.backupSnapshotFilePath);
                             self.successMessages(importData.successMessages);
-                            self.errorMessages(importData.errorCollection.join(" <br> "));
+                            self.errorMessages(importData.errorCollection.join("\n"));
 
                             self.shouldTableReload = true;
 
