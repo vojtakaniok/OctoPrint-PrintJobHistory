@@ -55,8 +55,8 @@ function PrintJobHistoryAPIClient(pluginId, baseUrl) {
     }
 
     this.callCreateMultiReportUrl = function (tableQuery){
-        query = _buildRequestQuery(tableQuery);
-        urlToCall = this.baseUrl + "./plugin/"+this.pluginId+"/multiPrintJobReport?"+query;
+        var query = _buildRequestQuery(tableQuery);
+        var urlToCall = this.baseUrl + "./plugin/"+this.pluginId+"/multiPrintJobReport?"+query;
         return urlToCall;
     }
 
@@ -77,8 +77,8 @@ function PrintJobHistoryAPIClient(pluginId, baseUrl) {
 
     // load FILTERED/SORTED PrintJob-Items
     this.callLoadPrintJobsByQuery = function (tableQuery, responseHandler){
-        query = _buildRequestQuery(tableQuery);
-        urlToCall = "plugin/"+this.pluginId+"/loadPrintJobHistoryByQuery?"+query;
+        var query = _buildRequestQuery(tableQuery);
+        var urlToCall = "plugin/"+this.pluginId+"/loadPrintJobHistoryByQuery?"+query;
         OctoPrint.get(urlToCall).done(function( data ){
             responseHandler(data)
             //shoud be done by the server to make sure the server is informed countdownDialog.modal('hide');
@@ -88,8 +88,8 @@ function PrintJobHistoryAPIClient(pluginId, baseUrl) {
     }
     // load STATISTICS PrintJob-Items
     this.callLoadStatisticsByQuery = function (tableQuery, responseHandler){
-        query = _buildRequestQuery(tableQuery);
-        urlToCall = "plugin/"+this.pluginId+"/loadStatisticByQuery?"+query;
+        var query = _buildRequestQuery(tableQuery);
+        var urlToCall = "plugin/"+this.pluginId+"/loadStatisticByQuery?"+query;
         OctoPrint.get(urlToCall).done(function( data ){
             responseHandler(data)
             //shoud be done by the server to make sure the server is informed countdownDialog.modal('hide');
@@ -100,7 +100,7 @@ function PrintJobHistoryAPIClient(pluginId, baseUrl) {
 
     // load COMPARE SlicerSettigs
     this.callCompareSlicerSettings = function (selectedJobDatabaseIds, responseHandler){
-        urlToCall = "plugin/"+this.pluginId+"/compareSlicerSettings/?databaseIds="+selectedJobDatabaseIds;
+        var urlToCall = "plugin/"+this.pluginId+"/compareSlicerSettings/?databaseIds="+selectedJobDatabaseIds;
         OctoPrint.get(urlToCall).done(function( data ){
             responseHandler(data)
             //shoud be done by the server to make sure the server is informed countdownDialog.modal('hide');
@@ -120,7 +120,7 @@ function PrintJobHistoryAPIClient(pluginId, baseUrl) {
 
     // remove PrintJob-Item
     this.callStorePrintJob = function (databaseId, printJobItem, responseHandler){
-        jsonPayload = ko.toJSON(printJobItem)
+        var jsonPayload = ko.toJSON(printJobItem)
 
         OctoPrint.put("plugin/" + this.pluginId + "/storePrintJob/" + databaseId, jsonPayload, {
             contentType: "application/json; charset=UTF-8"
