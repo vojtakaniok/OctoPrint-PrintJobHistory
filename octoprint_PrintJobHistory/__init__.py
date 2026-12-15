@@ -1176,11 +1176,13 @@ class PrintJobHistoryPlugin(
 		# check if available
 		if (hasattr(self._file_manager, "has_thumbnail") and self._file_manager.has_thumbnail(payload["origin"], payload["path"])):
 			# Thumbnail provided by OctoPrint itself (2.x only)
-			thumbnailPresent = True
-			if (storeImage):
-				thumbnail = self._file_manager.read_thumbnail(payload["origin"], payload["path"])[1]
-				self._cameraManager.takeOctoPrintThumbnail(CameraManager.buildSnapshotFilename(self._currentPrintJobModel.printStartDateTime), thumbnail)
-				thumbnail.close()
+			try:
+				if (storeImage):
+					with self._file_manager.read_thumbnail(payload["origin"], payload["path"])[1] as thumbnail:
+						self._cameraManager.takeOctoPrintThumbnail(CameraManager.buildSnapshotFilename(self._currentPrintJobModel.printStartDateTime), thumbnail)
+				thumbnailPresent = True
+			except Exception:
+				self._logger.exception("Could not store OctoPrint thumbnail")
 		elif ("thumbnail" in metadata):
 			# Thumbnail provided by another plugin
 			thumbnailPresent = self._cameraManager.takePluginThumbnail(
