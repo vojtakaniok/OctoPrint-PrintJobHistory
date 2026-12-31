@@ -1,7 +1,9 @@
 # coding=utf-8
 from __future__ import absolute_import
 
+import io
 import logging
+import os
 
 
 class ResetAbleLogFileHandler(logging.FileHandler):
@@ -29,13 +31,21 @@ class ResetAbleLogFileHandler(logging.FileHandler):
 		self.loggingStarted = False
 
 	def resetLog(self):
-		self.close()
-		import os
-		os.remove(self.baseFilename)
+		# Empty the file instead of deleting it. If the file has gone missing
+		# (deleted from the logs folder, for example), deleting it raised
+		# FileNotFoundError and the print job was never captured, at every
+		# print start until OctoPrint was restarted.
+		self.acquire()
+		try:
+			self.close()
+			with io.open(self.baseFilename, "w", encoding=self.encoding or "utf-8"):
+				pass
+		finally:
+			self.release()
 
 	def readLogContent(self):
 		self.close()
-		# self.baseFilename = os.path.abspath(filename)
-		with open(self.baseFilename) as f:
-			contents = f.read()
-			return contents
+		if not os.path.exists(self.baseFilename):
+			return ""
+		with io.open(self.baseFilename, encoding=self.encoding or "utf-8", errors="replace") as f:
+			return f.read()
